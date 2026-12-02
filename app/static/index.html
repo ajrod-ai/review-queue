@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <title>Review Queue</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <p class="eyebrow">Adam's lab</p>
+      <h1>Review Queue</h1>
+    </div>
+    <p class="meta" id="meta">Loading…</p>
+  </header>
+
+  <main>
+    <section class="pane" id="vault-pane" aria-labelledby="vault-heading">
+      <div class="pane-head">
+        <h2 id="vault-heading">Needs your call</h2>
+        <span class="count" id="vault-count">-</span>
+      </div>
+      <p class="lede">Open items from your meeting notes. Clear them, turn one into a task, or type a short answer.</p>
+      <div id="vault-list" class="list"></div>
+    </section>
+
+    <section class="pane" id="bots-pane" aria-labelledby="bots-heading">
+      <div class="pane-head">
+        <h2 id="bots-heading">Waiting on you</h2>
+        <span class="count" id="bots-count">-</span>
+      </div>
+      <p class="lede">Real blockers from your bots. Findings stay off this list.</p>
+      <div id="bots-list" class="list"></div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" hidden></div>
+  <script src="/app.js?v=2"></script>
+</body>
+</html>

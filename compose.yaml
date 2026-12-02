@@ -1,0 +1,40 @@
+# Review Queue: a small web app for approving items from notes and from bots.
+# The image is built from the digest-pinned Dockerfile. Don't use :latest.
+name: review-queue
+
+services:
+  review-queue:
+    build: .
+    image: review-queue:1.0.0
+    restart: unless-stopped
+    user: "1024:100"
+    ports:
+      - "${APP_BIND_IP:?set the host address}:8080:8080"
+    env_file:
+      - .env
+    environment:
+      TZ: ${TZ:-UTC}
+      HOST: 0.0.0.0
+      PORT: "8080"
+      DATA_DIR: /data
+      VAULT_ROOT: /vault
+      VAULT_NOTE_ROOTS: ${VAULT_NOTE_ROOTS:-notes/work,notes/personal}
+    volumes:
+      - ${DATA_DIR:-./data}:/data
+      - ${VAULT_HOST_PATH:?set the read-only notes path}:/vault:ro
+    deploy:
+      resources:
+        limits:
+          memory: 256M
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "python",
+          "-c",
+          "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/health', timeout=5).read()",
+        ]
+      interval: 30s
+      timeout: 8s
+      retries: 3
+      start_period: 15s

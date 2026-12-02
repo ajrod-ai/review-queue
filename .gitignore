@@ -1,0 +1,13 @@
+.env
+.env.*
+!.env.example
+*.bak-*
+data/
+__pycache__/
+*.pyc
+.pytest_cache/
+.mypy_cache/
+.DS_Store
+*.swp
+.idea/
+.vscode/
